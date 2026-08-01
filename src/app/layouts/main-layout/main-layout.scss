@@ -1,0 +1,31 @@
+:host {
+  display: block;
+  min-height: 100%;
+}
+
+.app-content {
+  display: block;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: var(--space-4) var(--space-4) 96px; // clear the floating bottom nav
+  min-height: calc(100dvh - 64px);
+}
+
+.offline-banner {
+  position: sticky;
+  top: 0;
+  z-index: 60;
+  padding: 8px 16px;
+  text-align: center;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  background: var(--color-earth-600);
+  color: var(--color-white);
+}
+
+@media (min-width: 768px) {
+  .app-content {
+    padding: var(--space-6) var(--space-6) var(--space-8);
+    min-height: calc(100dvh - 72px);
+  }
+}

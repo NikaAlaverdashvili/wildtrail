@@ -1,0 +1,72 @@
+@if (auth.currentUser(); as user) {
+  <div class="profile-page">
+    <div class="profile-header">
+      <div class="profile-header__avatar">{{ user.name.charAt(0).toUpperCase() }}</div>
+      <div>
+        <h1 class="profile-header__name">{{ user.name }}</h1>
+        @if (memberSinceYear(); as year) {
+          <p class="profile-header__meta">{{ 'profile.memberSince' | translate: { year } }}</p>
+        }
+      </div>
+      <button type="button" class="logout-btn" (click)="logout()">
+        <mat-icon>exit_to_app</mat-icon>
+        {{ 'profile.logout' | translate }}
+      </button>
+    </div>
+
+    <app-glass-card>
+      <h2 class="section-title">{{ 'profile.statsTitle' | translate }}</h2>
+      <div class="stat-grid">
+        <div class="stat">
+          <span class="stat__value">{{ totalDistanceKm() }}</span>
+          <span class="stat__label">{{ 'profile.totalDistance' | translate }} ({{ 'common.km' | translate }})</span>
+        </div>
+        <div class="stat">
+          <span class="stat__value">{{ completedCount() }}</span>
+          <span class="stat__label">{{ 'profile.completedRoutes' | translate }}</span>
+        </div>
+      </div>
+    </app-glass-card>
+
+    <section class="profile-section">
+      <h2 class="wt-page-title">{{ 'profile.history' | translate }}</h2>
+      @if (tracks().length === 0) {
+        <p class="empty-note">{{ 'profile.noHistory' | translate }}</p>
+      } @else {
+        <div class="history-list">
+          @for (track of tracks(); track track.id) {
+            <app-glass-card class="history-item">
+              <mat-icon class="history-item__icon">directions_walk</mat-icon>
+              <div class="history-item__stats">
+                <span>{{ formatDate(track.finishedAt) }}</span>
+                <span><strong>{{ track.distanceKm }}</strong> {{ 'common.km' | translate }}</span>
+                <span><strong>{{ track.avgSpeedKmh }}</strong> {{ 'tracking.kmh' | translate }}</span>
+              </div>
+            </app-glass-card>
+          }
+        </div>
+      }
+    </section>
+
+    <section class="profile-section">
+      <h2 class="wt-page-title">{{ 'profile.favorites' | translate }}</h2>
+      @if (favoriteTrails().length === 0) {
+        <p class="empty-note">{{ 'profile.noFavorites' | translate }}</p>
+      } @else {
+        <div class="favorites-grid">
+          @for (trail of favoriteTrails(); track trail.id) {
+            <app-glass-card interactive flush>
+              <a [routerLink]="['/trails', trail.id]" class="favorite-card">
+                <span class="favorite-card__glyph">{{ trail.glyph }}</span>
+                <div>
+                  <p class="favorite-card__name">{{ trail.name | localized }}</p>
+                  <app-rating-stars [rating]="trail.rating"></app-rating-stars>
+                </div>
+              </a>
+            </app-glass-card>
+          }
+        </div>
+      }
+    </section>
+  </div>
+}

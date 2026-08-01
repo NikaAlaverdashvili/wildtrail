@@ -1,0 +1,47 @@
+<div class="settings-page">
+  <h1 class="wt-page-title">{{ 'settings.title' | translate }}</h1>
+
+  <app-glass-card class="settings-section">
+    <h2 class="settings-section__title">{{ 'settings.appearance' | translate }}</h2>
+    <div class="settings-row">
+      <span class="settings-row__label">{{ 'settings.theme' | translate }}</span>
+      <div class="segmented">
+        <button type="button" [class.segmented__btn--active]="theme.mode() === 'light'" class="segmented__btn" (click)="theme.set('light')">
+          <mat-icon>wb_sunny</mat-icon>
+          {{ 'settings.themeLight' | translate }}
+        </button>
+        <button type="button" [class.segmented__btn--active]="theme.mode() === 'dark'" class="segmented__btn" (click)="theme.set('dark')">
+          <mat-icon>brightness_3</mat-icon>
+          {{ 'settings.themeDark' | translate }}
+        </button>
+      </div>
+    </div>
+  </app-glass-card>
+
+  <app-glass-card class="settings-section">
+    <h2 class="settings-section__title">{{ 'settings.language' | translate }}</h2>
+    <div class="settings-row">
+      <span class="settings-row__label">{{ 'settings.language' | translate }}</span>
+      <div class="segmented">
+        <button type="button" [class.segmented__btn--active]="i18n.lang() === 'ka'" class="segmented__btn" (click)="i18n.setLang('ka')">
+          {{ 'settings.languageGeorgian' | translate }}
+        </button>
+        <button type="button" [class.segmented__btn--active]="i18n.lang() === 'en'" class="segmented__btn" (click)="i18n.setLang('en')">
+          {{ 'settings.languageEnglish' | translate }}
+        </button>
+      </div>
+    </div>
+  </app-glass-card>
+
+  <app-glass-card class="settings-section">
+    <h2 class="settings-section__title">{{ 'settings.data' | translate }}</h2>
+    <button type="button" class="btn btn--secondary btn--block" (click)="clearLocalData()">
+      {{ 'settings.clearData' | translate }}
+    </button>
+  </app-glass-card>
+
+  <app-glass-card class="settings-section about-section">
+    <h2 class="settings-section__title">{{ 'settings.about' | translate }}</h2>
+    <p class="about-row">WildTrail &bull; {{ 'settings.version' | translate }} 1.0.0</p>
+  </app-glass-card>
+</div>

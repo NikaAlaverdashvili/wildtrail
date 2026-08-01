@@ -1,0 +1,280 @@
+// ============================================================================
+// WildTrail global styles
+// Design system: "Liquid Glass" - frosted glassmorphism panels over a
+// forest-green / earth-brown palette. Orange and red are RESERVED for
+// SOS / warning / error states only - never used decoratively elsewhere.
+// ============================================================================
+
+@use '@angular/material' as mat;
+
+// Angular Material M3 theming. We keep the stock mixin call (guaranteed to
+// compile) and then override the resulting --mat-sys-* CSS custom properties
+// further down with our own palette - the officially-supported way to
+// reskin Material 3 components without touching its Sass internals.
+// https://material.angular.dev/guide/system-variables
+html {
+  @include mat.theme((
+    color: mat.$green-palette,
+    typography: Inter,
+    density: 0,
+  ));
+}
+
+// ----------------------------------------------------------------------------
+// Design tokens
+// ----------------------------------------------------------------------------
+:root {
+  // Brand palette
+  --color-forest-900: #0d1f16;
+  --color-forest-700: #173226;
+  --color-forest-600: #235c40;
+  --color-forest-500: #2d6a4f;
+  --color-forest-400: #4f9271;
+  --color-forest-300: #8fc3a8;
+  --color-forest-tint: rgba(45, 106, 79, 0.12);
+
+  --color-earth-700: #3d2e22;
+  --color-earth-600: #6b4f3a;
+  --color-earth-500: #a9764f;
+  --color-earth-300: #d8c3a5;
+
+  --color-white: #ffffff;
+  --color-grey-100: #f6f7f4;
+  --color-grey-200: #eceee8;
+  --color-grey-300: #d9dcd3;
+  --color-grey-400: #b7bcae;
+  --color-grey-600: #6f766a;
+  --color-grey-900: #20241d;
+
+  // Reserved - SOS / warnings / errors ONLY. Never used decoratively.
+  --color-warning: #e8871e;
+  --color-danger: #d62828;
+
+  // Spacing scale
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-7: 32px;
+  --space-8: 48px;
+
+  // Radii
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-full: 999px;
+
+  --font-sans: 'Inter', 'Noto Sans Georgian', -apple-system, BlinkMacSystemFont, sans-serif;
+
+  color-scheme: light;
+
+  // Light theme surface tokens
+  --bg-base: var(--color-grey-100);
+  --bg-page-gradient: radial-gradient(circle at 12% 8%, rgba(79, 146, 113, 0.14), transparent 45%),
+    radial-gradient(circle at 88% 92%, rgba(169, 118, 79, 0.12), transparent 40%);
+  --bg-elevated: rgba(255, 255, 255, 0.6);
+  --bg-elevated-hover: rgba(255, 255, 255, 0.82);
+  --text-primary: var(--color-grey-900);
+  --text-secondary: var(--color-grey-600);
+  --border-glass: rgba(255, 255, 255, 0.6);
+  --border-glass-hover: rgba(255, 255, 255, 0.9);
+  --shadow-glass: 0 8px 32px rgba(23, 50, 38, 0.12);
+  --shadow-glass-hover: 0 14px 40px rgba(23, 50, 38, 0.18);
+  --blur-glass: 18px;
+
+  // Material system-variable overrides (light)
+  --mat-sys-primary: var(--color-forest-500);
+  --mat-sys-on-primary: var(--color-white);
+  --mat-sys-primary-container: var(--color-forest-tint);
+  --mat-sys-on-primary-container: var(--color-forest-700);
+  --mat-sys-secondary: var(--color-earth-500);
+  --mat-sys-on-secondary: var(--color-white);
+  --mat-sys-error: var(--color-danger);
+  --mat-sys-on-error: var(--color-white);
+  --mat-sys-surface: var(--color-white);
+  --mat-sys-on-surface: var(--color-grey-900);
+  --mat-sys-surface-container: var(--color-grey-100);
+  --mat-sys-surface-container-high: var(--color-grey-200);
+  --mat-sys-surface-container-highest: var(--color-grey-300);
+  --mat-sys-on-surface-variant: var(--color-grey-600);
+  --mat-sys-outline: var(--color-grey-400);
+  --mat-sys-outline-variant: var(--color-grey-300);
+  --mat-sys-background: var(--color-grey-100);
+  --mat-sys-on-background: var(--color-grey-900);
+}
+
+[data-theme='dark'] {
+  color-scheme: dark;
+
+  --bg-base: #0f1712;
+  --bg-page-gradient: radial-gradient(circle at 12% 8%, rgba(79, 146, 113, 0.16), transparent 45%),
+    radial-gradient(circle at 88% 92%, rgba(169, 118, 79, 0.12), transparent 40%);
+  --bg-elevated: rgba(255, 255, 255, 0.06);
+  --bg-elevated-hover: rgba(255, 255, 255, 0.11);
+  --text-primary: #eef1ec;
+  --text-secondary: #9fada2;
+  --border-glass: rgba(255, 255, 255, 0.1);
+  --border-glass-hover: rgba(255, 255, 255, 0.2);
+  --shadow-glass: 0 8px 32px rgba(0, 0, 0, 0.35);
+  --shadow-glass-hover: 0 14px 40px rgba(0, 0, 0, 0.5);
+
+  --mat-sys-primary: var(--color-forest-300);
+  --mat-sys-on-primary: var(--color-forest-900);
+  --mat-sys-primary-container: rgba(79, 146, 113, 0.22);
+  --mat-sys-on-primary-container: var(--color-forest-300);
+  --mat-sys-secondary: var(--color-earth-300);
+  --mat-sys-on-secondary: var(--color-earth-700);
+  --mat-sys-surface: #141c17;
+  --mat-sys-on-surface: #eef1ec;
+  --mat-sys-surface-container: #1a231d;
+  --mat-sys-surface-container-high: #202b23;
+  --mat-sys-surface-container-highest: #27332a;
+  --mat-sys-on-surface-variant: #9fada2;
+  --mat-sys-outline: #465148;
+  --mat-sys-outline-variant: #2e3832;
+  --mat-sys-background: #0f1712;
+  --mat-sys-on-background: #eef1ec;
+}
+
+// ----------------------------------------------------------------------------
+// Resets & base
+// ----------------------------------------------------------------------------
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  color: var(--text-primary);
+  background-color: var(--bg-base);
+  background-image: var(--bg-page-gradient);
+  background-attachment: fixed;
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+h1, h2, h3, h4, p {
+  margin: 0;
+}
+
+button, input, select, textarea {
+  font-family: inherit;
+}
+
+a {
+  color: inherit;
+}
+
+// Consistent, visible keyboard focus everywhere (accessibility floor).
+:focus-visible {
+  outline: 2px solid var(--color-forest-400);
+  outline-offset: 2px;
+  border-radius: var(--radius-sm);
+}
+
+::selection {
+  background: var(--color-forest-tint);
+}
+
+// Respect reduced-motion preferences globally.
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+// ----------------------------------------------------------------------------
+// Small reusable utility classes
+// ----------------------------------------------------------------------------
+.wt-page-title {
+  font-size: 1.5rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  margin-bottom: var(--space-1);
+}
+
+.wt-page-subtitle {
+  color: var(--text-secondary);
+  font-size: 0.9375rem;
+  margin-bottom: var(--space-6);
+}
+
+.wt-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+// Shared button system, reused across features (Tracking, Trail Detail,
+// Auth forms, Settings, etc.) so every "primary action" button in the app
+// looks and behaves consistently.
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 48px;
+  padding: 0 var(--space-5);
+  border-radius: var(--radius-full);
+  border: none;
+  font-weight: 700;
+  font-size: 0.9375rem;
+  font-family: var(--font-sans);
+  cursor: pointer;
+  text-decoration: none;
+  transition: transform 0.2s ease, opacity 0.2s ease, box-shadow 0.2s ease;
+
+  &:hover {
+    transform: translateY(-1px);
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+  }
+}
+
+.btn--primary {
+  background: var(--color-forest-500);
+  color: var(--color-white);
+}
+
+.btn--secondary {
+  background: var(--bg-elevated-hover);
+  color: var(--text-primary);
+  border: 1px solid var(--border-glass);
+}
+
+.btn--lg {
+  height: 60px;
+  padding: 0 var(--space-7);
+  font-size: 1.0625rem;
+}
+
+.btn--block {
+  width: 100%;
+}
+
+// Global panel class for the MatDialog host so every dialog in the app
+// (SOS, login prompts, etc.) automatically gets the glass treatment.
+.wt-glass-dialog-panel .mat-mdc-dialog-surface {
+  background: var(--bg-elevated) !important;
+  backdrop-filter: blur(var(--blur-glass));
+  -webkit-backdrop-filter: blur(var(--blur-glass));
+  border: 1px solid var(--border-glass);
+  border-radius: var(--radius-lg) !important;
+}

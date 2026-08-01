@@ -1,0 +1,51 @@
+.bottom-nav {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  position: fixed;
+  left: 12px;
+  right: 12px;
+  bottom: 12px;
+  height: 64px;
+  padding: 0 4px;
+  background: var(--bg-elevated);
+  backdrop-filter: blur(var(--blur-glass));
+  -webkit-backdrop-filter: blur(var(--blur-glass));
+  border: 1px solid var(--border-glass);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-glass);
+  z-index: 40;
+
+  &__item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    flex: 1;
+    padding: 6px 2px;
+    color: var(--text-secondary);
+    text-decoration: none;
+    font-size: 0.6875rem;
+    font-weight: 600;
+    border-radius: var(--radius-md);
+    transition: color 0.2s ease, transform 0.2s ease;
+
+    mat-icon {
+      font-size: 22px;
+      width: 22px;
+      height: 22px;
+    }
+
+    &--active {
+      color: var(--color-forest-500);
+      transform: translateY(-2px);
+    }
+  }
+}
+
+/* Bottom nav is mobile-only; top-nav takes over from the tablet breakpoint up. */
+@media (min-width: 768px) {
+  .bottom-nav {
+    display: none;
+  }
+}

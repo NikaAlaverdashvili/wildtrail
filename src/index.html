@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ka">
+<head>
+  <meta charset="utf-8">
+  <script>
+    // Reverses the redirect encoded by public/404.html (see that file for
+    // the full explanation). Runs before Angular bootstraps so the router
+    // sees the URL the visitor actually asked for, not the redirected one.
+    (function () {
+      var params = new URLSearchParams(location.search);
+      var redirect = params.get('redirect');
+      if (redirect) {
+        params.delete('redirect');
+        var rest = params.toString();
+        history.replaceState(null, '', redirect + (rest ? '?' + rest : '') + location.hash);
+      }
+    })();
+  </script>
+  <title>WildTrail</title>
+  <base href="/">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="WildTrail — bilingual hiking &amp; outdoor adventure companion: trail discovery, GPS tracking, interactive maps, weather and hiking history.">
+  <meta name="theme-color" content="#173226">
+  <meta name="color-scheme" content="light dark">
+
+  <link rel="icon" type="image/x-icon" href="favicon.ico">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="WildTrail">
+  <link rel="manifest" href="manifest.json">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Georgian:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+</head>
+<body>
+  <app-root>
+    <!--
+      Static pre-boot loader. Angular replaces this markup the moment
+      <app-root> renders, which only happens once the i18n APP_INITIALIZER
+      (see app.config.ts) has resolved — so this never has to be manually torn down.
+    -->
+    <style>
+      .wt-boot { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center;
+        flex-direction: column; gap: 16px; background: #173226; font-family: 'Inter', 'Noto Sans Georgian', sans-serif; }
+      .wt-boot__ring { width: 44px; height: 44px; border-radius: 50%; border: 3px solid rgba(244,245,240,0.25);
+        border-top-color: #f4f5f0; animation: wt-spin 0.9s linear infinite; }
+      .wt-boot__label { color: rgba(244,245,240,0.85); font-size: 14px; letter-spacing: 0.02em; }
+      @keyframes wt-spin { to { transform: rotate(360deg); } }
+      @media (prefers-reduced-motion: reduce) { .wt-boot__ring { animation-duration: 2.4s; } }
+    </style>
+    <div class="wt-boot">
+      <div class="wt-boot__ring"></div>
+      <div class="wt-boot__label">WildTrail</div>
+    </div>
+  </app-root>
+  <noscript>Please enable JavaScript to use WildTrail. / გთხოვთ, ჩართოთ JavaScript WildTrail-ის გამოსაყენებლად.</noscript>
+</body>
+</html>

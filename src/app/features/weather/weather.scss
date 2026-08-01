@@ -1,0 +1,131 @@
+.weather-page {
+  max-width: 640px;
+  margin: 0 auto;
+}
+
+.trail-select {
+  width: 100%;
+  height: 48px;
+  padding: 0 var(--space-3);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-glass);
+  background: var(--bg-elevated);
+  font-family: var(--font-sans);
+  font-size: 0.9375rem;
+  color: var(--text-primary);
+  margin: var(--space-4) 0 var(--space-5);
+}
+
+.empty-state {
+  text-align: center;
+  color: var(--text-secondary);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+
+  mat-icon {
+    font-size: 40px;
+    width: 40px;
+    height: 40px;
+    color: var(--color-forest-400);
+  }
+}
+
+.current-card {
+  &__main {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    margin-bottom: var(--space-3);
+  }
+
+  &__icon {
+    font-size: 48px;
+    width: 48px;
+    height: 48px;
+    color: var(--color-forest-500);
+  }
+
+  &__temp {
+    display: block;
+    font-size: 2rem;
+    font-weight: 800;
+  }
+
+  &__condition {
+    display: block;
+    color: var(--text-secondary);
+    font-weight: 600;
+    font-size: 0.875rem;
+  }
+
+  &__details {
+    display: flex;
+    gap: var(--space-5);
+    font-size: 0.8125rem;
+    color: var(--text-secondary);
+    margin-bottom: var(--space-2);
+  }
+
+  &__label {
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+  }
+}
+
+.forecast-title {
+  margin-top: var(--space-6);
+}
+
+.forecast-row {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: var(--space-2);
+}
+
+.forecast-day {
+  &__inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    text-align: center;
+    padding: var(--space-3) var(--space-1);
+  }
+
+  &__weekday {
+    font-size: 0.6875rem;
+    font-weight: 700;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+  }
+
+  mat-icon {
+    color: var(--color-forest-500);
+  }
+
+  &__high {
+    font-weight: 800;
+    font-size: 0.9375rem;
+  }
+
+  &__low {
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+  }
+}
+
+.mock-notice {
+  margin-top: var(--space-4);
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+  text-align: center;
+}
+
+@media (max-width: 480px) {
+  .forecast-row {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 4px;
+  }
+}

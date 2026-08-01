@@ -1,0 +1,57 @@
+<div class="auth-page">
+  <app-glass-card class="auth-card">
+    <h1 class="auth-card__title">{{ 'auth.registerTitle' | translate }}</h1>
+    <p class="auth-card__demo-notice">{{ 'auth.demoNotice' | translate }}</p>
+
+    <form [formGroup]="form" (ngSubmit)="submit()" class="auth-form">
+      <label class="field">
+        <span class="field__label">{{ 'auth.name' | translate }}</span>
+        <input type="text" formControlName="name" class="field__input" autocomplete="name" />
+        @if (form.controls.name.invalid && form.controls.name.touched) {
+          <span class="field__error">{{ 'validation.required' | translate }}</span>
+        }
+      </label>
+
+      <label class="field">
+        <span class="field__label">{{ 'auth.email' | translate }}</span>
+        <input type="email" formControlName="email" class="field__input" autocomplete="email" />
+        @if (form.controls.email.invalid && form.controls.email.touched) {
+          <span class="field__error">
+            {{ (form.controls.email.errors?.['required'] ? 'validation.required' : 'validation.emailInvalid') | translate }}
+          </span>
+        }
+      </label>
+
+      <label class="field">
+        <span class="field__label">{{ 'auth.password' | translate }}</span>
+        <input type="password" formControlName="password" class="field__input" autocomplete="new-password" />
+        @if (form.controls.password.invalid && form.controls.password.touched) {
+          <span class="field__error">
+            {{ (form.controls.password.errors?.['required'] ? 'validation.required' : 'validation.minLength') | translate: { n: 6 } }}
+          </span>
+        }
+      </label>
+
+      <label class="field">
+        <span class="field__label">{{ 'auth.confirmPassword' | translate }}</span>
+        <input type="password" formControlName="confirmPassword" class="field__input" autocomplete="new-password" />
+        @if (form.controls.confirmPassword.touched && form.errors?.['passwordMismatch']) {
+          <span class="field__error">{{ 'validation.passwordMismatch' | translate }}</span>
+        }
+      </label>
+
+      @if (errorKey()) {
+        <p class="auth-form__error">{{ errorKey() | translate }}</p>
+      }
+
+      <button type="submit" class="btn btn--primary btn--block" [disabled]="submitting()">
+        {{ 'auth.registerButton' | translate }}
+      </button>
+    </form>
+
+    <p class="auth-card__switch">
+      {{ 'auth.haveAccount' | translate }}
+      <a routerLink="/profile/login">{{ 'auth.logInInstead' | translate }}</a>
+    </p>
+  </app-glass-card>
+</div>

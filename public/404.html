@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="ka">
+<head>
+  <meta charset="utf-8">
+  <title>WildTrail</title>
+  <script>
+    // ------------------------------------------------------------------
+    // GitHub Pages serves THIS file for any URL it doesn't recognize as a
+    // real file on disk - which, for a client-side-routed Angular app,
+    // means every deep link a visitor might load directly or refresh
+    // (e.g. /your-repo-name/trails/gergeti-glacier).
+    //
+    // We encode the path/query/hash the visitor actually asked for into a
+    // query string, then redirect to the real index.html at the site's
+    // base path. index.html's own inline script (see src/index.html)
+    // reverses this and restores the original URL via history.replaceState
+    // BEFORE Angular's router reads the address bar, so deep links and
+    // page refreshes work exactly as if the static host understood
+    // client-side routing natively.
+    //
+    // The base path is derived from the URL itself (the first path
+    // segment) rather than hard-coded, so this keeps working automatically
+    // however the repository ends up being named. This assumes the
+    // standard GitHub Pages *project* site layout, https://user.github.io/
+    // repo-name/... - if you deploy to a custom domain or a user/org root
+    // page instead (base-href "/"), change basePath below to '/'.
+    // ------------------------------------------------------------------
+    (function () {
+      var segments = location.pathname.split('/');
+      var basePath = '/' + (segments[1] || '') + '/';
+      var afterBase = location.pathname.slice(basePath.length);
+      var target = '/' + afterBase + location.search + location.hash;
+      location.replace(location.origin + basePath + '?redirect=' + encodeURIComponent(target));
+    })();
+  </script>
+</head>
+<body></body>
+</html>

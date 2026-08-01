@@ -1,0 +1,92 @@
+<div class="trails-page">
+  <h1 class="wt-page-title">{{ 'trails.title' | translate }}</h1>
+
+  <div class="search-row">
+    <mat-icon class="search-row__icon">search</mat-icon>
+    <input
+      type="search"
+      class="search-row__input"
+      [placeholder]="'trails.searchPlaceholder' | translate"
+      [value]="filter().query"
+      (input)="onSearch($any($event.target).value)"
+    />
+  </div>
+
+  <div class="filter-row">
+    <select class="filter-select" (change)="onDifficultyChange($any($event.target).value)">
+      <option value="all">{{ 'trails.difficultyAll' | translate }}</option>
+      <option value="easy">{{ 'trails.difficultyEasy' | translate }}</option>
+      <option value="moderate">{{ 'trails.difficultyModerate' | translate }}</option>
+      <option value="hard">{{ 'trails.difficultyHard' | translate }}</option>
+      <option value="expert">{{ 'trails.difficultyExpert' | translate }}</option>
+    </select>
+
+    <select class="filter-select" (change)="onRegionChange($any($event.target).value)">
+      <option value="all">{{ 'trails.regionAll' | translate }}</option>
+      @for (region of regions(); track region) {
+        <option [value]="region">{{ region }}</option>
+      }
+    </select>
+
+    <select class="filter-select" (change)="onMaxDistanceChange($any($event.target).value)">
+      <option value="">{{ 'trails.anyDistance' | translate }}</option>
+      @for (band of distanceBands; track band) {
+        <option [value]="band">&le; {{ band }} {{ 'common.km' | translate }}</option>
+      }
+    </select>
+
+    <div class="view-toggle">
+      <button type="button" [class.view-toggle__btn--active]="viewMode() === 'grid'" class="view-toggle__btn" (click)="viewMode.set('grid')" [attr.aria-label]="'trails.gridView' | translate">
+        <mat-icon>view_module</mat-icon>
+      </button>
+      <button type="button" [class.view-toggle__btn--active]="viewMode() === 'list'" class="view-toggle__btn" (click)="viewMode.set('list')" [attr.aria-label]="'trails.listView' | translate">
+        <mat-icon>view_list</mat-icon>
+      </button>
+    </div>
+  </div>
+
+  <p class="results-count">{{ 'trails.resultsCount' | translate: { n: filtered().length } }}</p>
+
+  @if (filtered().length === 0) {
+    <app-glass-card class="empty-state">
+      <p>{{ 'common.noResults' | translate }}</p>
+      <button type="button" class="reset-link" (click)="resetFilters()">{{ 'common.reset' | translate }}</button>
+    </app-glass-card>
+  } @else {
+    <div class="trail-collection" [class.trail-collection--list]="viewMode() === 'list'">
+      @for (trail of filtered(); track trail.id) {
+        <app-glass-card interactive flush class="trail-card">
+          <a [routerLink]="['/trails', trail.id]" class="trail-card__link">
+            <div class="trail-card__media">
+              <span class="trail-card__glyph">{{ trail.glyph }}</span>
+              <button
+                type="button"
+                class="trail-card__fav"
+                [class.trail-card__fav--active]="favorites.isFavorite(trail.id)"
+                (click)="toggleFavorite($event, trail.id)"
+                [attr.aria-label]="(favorites.isFavorite(trail.id) ? 'trails.removeFavorite' : 'trails.addFavorite') | translate"
+              >
+                <mat-icon>{{ favorites.isFavorite(trail.id) ? 'favorite' : 'favorite_border' }}</mat-icon>
+              </button>
+            </div>
+
+            <div class="trail-card__body">
+              <div class="trail-card__top">
+                <h3 class="trail-card__name">{{ trail.name | localized }}</h3>
+                <span class="difficulty-badge" [attr.data-level]="trail.difficulty">
+                  {{ difficultyKey(trail.difficulty) | translate }}
+                </span>
+              </div>
+              <p class="trail-card__region">{{ trail.region | localized }}</p>
+              <div class="trail-card__meta">
+                <span>{{ trail.distanceKm }} {{ 'common.km' | translate }}</span>
+                <span>&bull;</span>
+                <app-rating-stars [rating]="trail.rating"></app-rating-stars>
+              </div>
+            </div>
+          </a>
+        </app-glass-card>
+      }
+    </div>
+  }
+</div>

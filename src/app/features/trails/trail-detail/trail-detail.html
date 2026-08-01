@@ -1,0 +1,100 @@
+@if (trail(); as trail) {
+  <div class="detail-page">
+    <a routerLink="/trails" class="back-link">
+      <mat-icon>arrow_back</mat-icon>
+      {{ 'trailDetail.backToLibrary' | translate }}
+    </a>
+
+    <div class="detail-header">
+      <span class="detail-header__glyph">{{ trail.glyph }}</span>
+      <div class="detail-header__main">
+        <div class="detail-header__top">
+          <h1>{{ trail.name | localized }}</h1>
+          <button
+            type="button"
+            class="fav-btn"
+            [class.fav-btn--active]="favorites.isFavorite(trail.id)"
+            (click)="toggleFavorite()"
+            [attr.aria-label]="(favorites.isFavorite(trail.id) ? 'trails.removeFavorite' : 'trails.addFavorite') | translate"
+          >
+            <mat-icon>{{ favorites.isFavorite(trail.id) ? 'favorite' : 'favorite_border' }}</mat-icon>
+          </button>
+        </div>
+        <p class="detail-header__region">{{ trail.region | localized }}</p>
+        <div class="detail-header__meta">
+          <span class="difficulty-badge" [attr.data-level]="trail.difficulty">{{ difficultyKey(trail.difficulty) | translate }}</span>
+          <app-rating-stars [rating]="trail.rating"></app-rating-stars>
+          <span class="reviews-count">({{ 'trails.reviews' | translate: { n: trail.reviewCount } }})</span>
+        </div>
+      </div>
+    </div>
+
+    <app-glass-card>
+      <h2 class="section-title">{{ 'trailDetail.overview' | translate }}</h2>
+      <p class="description">{{ trail.description | localized }}</p>
+
+      <div class="stat-grid">
+        <div class="stat">
+          <span class="stat__value">{{ trail.distanceKm }}</span>
+          <span class="stat__label">{{ 'common.km' | translate }}</span>
+        </div>
+        <div class="stat">
+          <span class="stat__value">{{ trail.elevationGainM }}</span>
+          <span class="stat__label">m &uarr;</span>
+        </div>
+        <div class="stat">
+          <span class="stat__value">{{ trail.durationHours }}</span>
+          <span class="stat__label">{{ 'common.hours' | translate }}</span>
+        </div>
+      </div>
+
+      <div class="action-row">
+        <button type="button" class="btn btn--primary" (click)="goToTracking()">
+          <mat-icon>my_location</mat-icon>
+          {{ 'trailDetail.startHikeHere' | translate }}
+        </button>
+        <button type="button" class="btn btn--secondary" (click)="goToWeather()">
+          <mat-icon>wb_sunny</mat-icon>
+          {{ 'trailDetail.checkWeather' | translate }}
+        </button>
+      </div>
+    </app-glass-card>
+
+    <app-glass-card flush class="map-preview-card">
+      <h2 class="section-title section-title--padded">{{ 'trailDetail.mapPreview' | translate }}</h2>
+      <div class="map-preview" #previewMap></div>
+      <button type="button" class="open-map-link" (click)="goToMap()">
+        {{ 'trailDetail.openInMap' | translate }}
+        <mat-icon>open_in_new</mat-icon>
+      </button>
+    </app-glass-card>
+
+    @if (waterSources().length || shelters().length || campingAreas().length) {
+      <app-glass-card>
+        @if (waterSources().length) {
+          <h3 class="poi-title"><mat-icon>opacity</mat-icon>{{ 'trailDetail.waterSources' | translate }}</h3>
+          <ul class="poi-list">
+            @for (m of waterSources(); track m.id) { <li>{{ m.name | localized }}</li> }
+          </ul>
+        }
+        @if (shelters().length) {
+          <h3 class="poi-title"><mat-icon>house</mat-icon>{{ 'trailDetail.shelters' | translate }}</h3>
+          <ul class="poi-list">
+            @for (m of shelters(); track m.id) { <li>{{ m.name | localized }}</li> }
+          </ul>
+        }
+        @if (campingAreas().length) {
+          <h3 class="poi-title"><mat-icon>park</mat-icon>{{ 'trailDetail.campingAreas' | translate }}</h3>
+          <ul class="poi-list">
+            @for (m of campingAreas(); track m.id) { <li>{{ m.name | localized }}</li> }
+          </ul>
+        }
+      </app-glass-card>
+    }
+  </div>
+} @else {
+  <div class="not-found">
+    <p>{{ 'trailDetail.notFound' | translate }}</p>
+    <a routerLink="/trails" class="btn btn--primary">{{ 'trailDetail.backToLibrary' | translate }}</a>
+  </div>
+}

@@ -1,0 +1,48 @@
+<div class="weather-page">
+  <h1 class="wt-page-title">{{ 'weather.title' | translate }}</h1>
+
+  <select class="trail-select" (change)="onTrailChange($any($event.target).value)">
+    <option value="">{{ 'weather.selectTrail' | translate }}</option>
+    @for (trail of trails(); track trail.id) {
+      <option [value]="trail.id" [selected]="trail.id === selectedTrailId()">{{ trail.name | localized }}</option>
+    }
+  </select>
+
+  @if (!selectedTrail()) {
+    <app-glass-card class="empty-state">
+      <mat-icon>wb_sunny</mat-icon>
+      <p>{{ 'weather.selectTrail' | translate }}</p>
+    </app-glass-card>
+  } @else if (forecast(); as fc) {
+    <app-glass-card class="current-card">
+      <div class="current-card__main">
+        <mat-icon class="current-card__icon">{{ iconFor(fc.current.condition) }}</mat-icon>
+        <div>
+          <span class="current-card__temp">{{ fc.current.tempC }}&deg;C</span>
+          <span class="current-card__condition">{{ keyFor(fc.current.condition) | translate }}</span>
+        </div>
+      </div>
+      <div class="current-card__details">
+        <span>{{ 'weather.wind' | translate }}: {{ fc.current.windKmh }} km/h</span>
+        <span>{{ 'weather.precipChance' | translate }}: {{ fc.current.precipChancePercent }}%</span>
+      </div>
+      <p class="current-card__label">{{ 'weather.current' | translate }} &mdash; {{ selectedTrail()?.name | localized }}</p>
+    </app-glass-card>
+
+    <h2 class="wt-page-title forecast-title">{{ 'weather.forecast5Day' | translate }}</h2>
+    <div class="forecast-row">
+      @for (day of fc.daily; track day.dateIso) {
+        <app-glass-card flush class="forecast-day">
+          <div class="forecast-day__inner">
+            <span class="forecast-day__weekday">{{ weekdayShort(day.dateIso) }}</span>
+            <mat-icon>{{ iconFor(day.condition) }}</mat-icon>
+            <span class="forecast-day__high">{{ day.tempHighC }}&deg;</span>
+            <span class="forecast-day__low">{{ day.tempLowC }}&deg;</span>
+          </div>
+        </app-glass-card>
+      }
+    </div>
+
+    <p class="mock-notice">{{ 'weather.mockNotice' | translate }}</p>
+  }
+</div>

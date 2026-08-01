@@ -1,0 +1,43 @@
+.sos-fab {
+  position: fixed;
+  right: 16px;
+  bottom: 90px; // clears the mobile bottom-nav
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 52px;
+  padding: 0 18px;
+  border: none;
+  border-radius: var(--radius-full);
+  background: linear-gradient(135deg, var(--color-danger), var(--color-warning));
+  color: var(--color-white);
+  font-family: var(--font-sans);
+  font-weight: 800;
+  font-size: 0.9375rem;
+  letter-spacing: 0.03em;
+  cursor: pointer;
+  box-shadow: 0 8px 24px rgba(214, 40, 40, 0.4);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+
+  mat-icon {
+    font-size: 22px;
+    width: 22px;
+    height: 22px;
+  }
+
+  &:hover {
+    transform: scale(1.05);
+    box-shadow: 0 10px 28px rgba(214, 40, 40, 0.5);
+  }
+
+  &:active {
+    transform: scale(0.98);
+  }
+}
+
+@media (min-width: 768px) {
+  .sos-fab {
+    bottom: 28px;
+  }
+}

@@ -1,0 +1,33 @@
+.lang-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 40px;
+  padding: 0 12px;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--border-glass);
+  background: var(--bg-elevated);
+  cursor: pointer;
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: 0.75rem;
+  letter-spacing: 0.03em;
+  transition: background 0.2s ease;
+
+  &__option {
+    color: var(--text-secondary);
+    padding: 2px 4px;
+
+    &--active {
+      color: var(--color-forest-500);
+    }
+  }
+
+  &__divider {
+    color: var(--border-glass-hover);
+  }
+
+  &:hover {
+    background: var(--bg-elevated-hover);
+  }
+}

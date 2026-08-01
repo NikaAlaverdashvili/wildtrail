@@ -1,0 +1,75 @@
+<section class="hero">
+  <svg class="hero__ridge" viewBox="0 0 400 130" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0,130 L0,80 L55,35 L95,68 L140,20 L190,72 L235,42 L280,90 L320,55 L360,85 L400,60 L400,130 Z" class="hero__ridge-back" />
+    <path d="M0,130 L0,100 L70,55 L120,90 L175,48 L220,95 L270,60 L330,100 L400,80 L400,130 Z" class="hero__ridge-front" />
+  </svg>
+
+  <div class="hero__content">
+    @if (user(); as u) {
+      <h1 class="hero__title">{{ 'home.welcomeBack' | translate: { name: u.name } }}</h1>
+    } @else {
+      <h1 class="hero__title">{{ 'home.welcomeGuest' | translate }}</h1>
+    }
+    <p class="hero__subtitle">{{ 'home.subtitle' | translate }}</p>
+  </div>
+</section>
+
+<section class="quick-access">
+  <h2 class="wt-page-title">{{ 'home.quickAccess' | translate }}</h2>
+  <div class="quick-grid">
+    <a routerLink="/tracking" class="quick-tile">
+      <mat-icon>my_location</mat-icon>
+      <span>{{ 'home.quickStartTracking' | translate }}</span>
+    </a>
+    <a routerLink="/trails" class="quick-tile">
+      <mat-icon>route</mat-icon>
+      <span>{{ 'home.quickBrowseTrails' | translate }}</span>
+    </a>
+    <a routerLink="/map" class="quick-tile">
+      <mat-icon>map</mat-icon>
+      <span>{{ 'home.quickViewMap' | translate }}</span>
+    </a>
+    <a routerLink="/weather" class="quick-tile">
+      <mat-icon>wb_sunny</mat-icon>
+      <span>{{ 'home.quickWeather' | translate }}</span>
+    </a>
+  </div>
+</section>
+
+<section class="last-activity">
+  <h2 class="wt-page-title">{{ 'home.lastActivity' | translate }}</h2>
+  <app-glass-card>
+    @if (lastTrack(); as track) {
+      <div class="activity-row">
+        <mat-icon class="activity-row__icon">directions_walk</mat-icon>
+        <div class="activity-row__stats">
+          <span><strong>{{ track.distanceKm }}</strong> {{ 'common.km' | translate }}</span>
+          <span><strong>{{ (track.durationSeconds / 60) | number: '1.0-0' }}</strong> {{ 'common.minutes' | translate }}</span>
+          <span><strong>{{ track.avgSpeedKmh }}</strong> {{ 'tracking.kmh' | translate }}</span>
+        </div>
+      </div>
+    } @else {
+      <p class="activity-empty">{{ 'home.noActivityYet' | translate }}</p>
+    }
+  </app-glass-card>
+</section>
+
+<section class="recommended">
+  <div class="recommended__header">
+    <h2 class="wt-page-title">{{ 'home.recommended' | translate }}</h2>
+    <a routerLink="/trails" class="recommended__see-all">{{ 'common.seeAll' | translate }}</a>
+  </div>
+
+  <div class="recommended__scroller">
+    @for (trail of recommended(); track trail.id) {
+      <app-glass-card interactive class="recommended__card">
+        <a [routerLink]="['/trails', trail.id]" class="recommended__card-link">
+          <span class="recommended__glyph">{{ trail.glyph }}</span>
+          <h3 class="recommended__name">{{ trail.name | localized }}</h3>
+          <p class="recommended__region">{{ trail.region | localized }}</p>
+          <app-rating-stars [rating]="trail.rating"></app-rating-stars>
+        </a>
+      </app-glass-card>
+    }
+  </div>
+</section>

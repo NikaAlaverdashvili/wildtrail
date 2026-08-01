@@ -1,0 +1,92 @@
+<div class="tracking-page">
+  <h1 class="wt-page-title">{{ 'tracking.title' | translate }}</h1>
+
+  <app-glass-card class="status-card">
+    <p class="status-card__label">
+      @switch (tracking.status()) {
+        @case ('idle') { {{ 'tracking.statusIdle' | translate }} }
+        @case ('tracking') { {{ 'tracking.statusTracking' | translate }} }
+        @case ('paused') { {{ 'tracking.statusPaused' | translate }} }
+      }
+    </p>
+
+    @if (tracking.lastError(); as err) {
+      <p class="status-card__error">{{ 'tracking.errorGpsUnavailable' | translate }}</p>
+    }
+
+    <div class="stat-grid">
+      <div class="stat">
+        <span class="stat__value">{{ tracking.distanceKm().toFixed(2) }}</span>
+        <span class="stat__label">{{ 'tracking.distance' | translate }} ({{ 'common.km' | translate }})</span>
+      </div>
+      <div class="stat">
+        <span class="stat__value">{{ formatDuration(tracking.elapsedSeconds()) }}</span>
+        <span class="stat__label">{{ 'tracking.duration' | translate }}</span>
+      </div>
+      <div class="stat">
+        <span class="stat__value">{{ tracking.avgSpeedKmh().toFixed(1) }}</span>
+        <span class="stat__label">{{ 'tracking.avgSpeed' | translate }} ({{ 'tracking.kmh' | translate }})</span>
+      </div>
+    </div>
+
+    @if (tracking.points().length > 0) {
+      <p class="points-note">{{ 'tracking.pointsRecorded' | translate: { n: tracking.points().length } }}</p>
+    }
+
+    <div class="controls">
+      @switch (tracking.status()) {
+        @case ('idle') {
+          <button type="button" class="btn btn--primary btn--lg" (click)="start()">
+            <mat-icon>play_arrow</mat-icon>
+            {{ 'tracking.start' | translate }}
+          </button>
+        }
+        @case ('tracking') {
+          <button type="button" class="btn btn--secondary" (click)="pause()">
+            <mat-icon>pause</mat-icon>
+            {{ 'tracking.pause' | translate }}
+          </button>
+          <button type="button" class="btn btn--primary" (click)="finish()">
+            <mat-icon>flag</mat-icon>
+            {{ 'tracking.finish' | translate }}
+          </button>
+        }
+        @case ('paused') {
+          <button type="button" class="btn btn--secondary" (click)="resume()">
+            <mat-icon>play_arrow</mat-icon>
+            {{ 'tracking.resume' | translate }}
+          </button>
+          <button type="button" class="btn btn--primary" (click)="finish()">
+            <mat-icon>flag</mat-icon>
+            {{ 'tracking.finish' | translate }}
+          </button>
+        }
+      }
+    </div>
+
+    @if (tracking.status() !== 'idle') {
+      <button type="button" class="btn-text-danger" (click)="discard()">
+        {{ 'tracking.discard' | translate }}
+      </button>
+    }
+  </app-glass-card>
+
+  @if (justFinished()) {
+    <app-glass-card class="summary-card">
+      <h2>{{ 'tracking.summaryTitle' | translate }}</h2>
+      <p class="summary-card__saved">{{ 'tracking.statusFinished' | translate }}</p>
+
+      <label class="summary-card__label" for="link-trail">{{ 'tracking.linkToTrail' | translate }}</label>
+      <select id="link-trail" class="summary-card__select" (change)="linkedTrailId.set($any($event.target).value)">
+        <option value="">{{ 'tracking.none' | translate }}</option>
+        @for (trail of trails(); track trail.id) {
+          <option [value]="trail.id">{{ trail.name | localized }}</option>
+        }
+      </select>
+
+      <button type="button" class="btn btn--primary" (click)="goHome()">
+        {{ 'tracking.backToHome' | translate }}
+      </button>
+    </app-glass-card>
+  }
+</div>

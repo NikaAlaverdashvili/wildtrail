@@ -1,0 +1,22 @@
+.rating {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+
+  &__star {
+    width: 14px;
+    height: 14px;
+    fill: var(--color-grey-400);
+
+    &--filled {
+      fill: var(--color-earth-500);
+    }
+  }
+
+  &__value {
+    margin-left: 4px;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+  }
+}

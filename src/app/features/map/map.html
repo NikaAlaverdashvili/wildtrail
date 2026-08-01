@@ -1,0 +1,41 @@
+<div class="map-page">
+  <div class="map-page__container" #mapContainer></div>
+
+  <div class="map-overlay map-overlay--top-left">
+    <label class="wt-visually-hidden" for="focus-trail-select">{{ 'map.focusTrail' | translate }}</label>
+    <select id="focus-trail-select" class="focus-select" (change)="onFocusTrailChange($any($event.target).value)">
+      <option value="all" [selected]="focusedTrailId() === 'all'">{{ 'map.allTrails' | translate }}</option>
+      @for (trail of trails(); track trail.id) {
+        <option [value]="trail.id" [selected]="trail.id === focusedTrailId()">{{ trail.name | localized }}</option>
+      }
+    </select>
+
+    <div class="layer-switch">
+      <button type="button" [class.layer-switch__btn--active]="activeLayer() === 'osm'" class="layer-switch__btn" (click)="setLayer('osm')">
+        {{ 'map.layerOsm' | translate }}
+      </button>
+      <button type="button" [class.layer-switch__btn--active]="activeLayer() === 'topo'" class="layer-switch__btn" (click)="setLayer('topo')">
+        {{ 'map.layerTopo' | translate }}
+      </button>
+      <button type="button" [class.layer-switch__btn--active]="activeLayer() === 'satellite'" class="layer-switch__btn" (click)="setLayer('satellite')">
+        {{ 'map.layerSatellite' | translate }}
+      </button>
+    </div>
+  </div>
+
+  <div class="map-overlay map-overlay--bottom-left">
+    <button type="button" class="locate-btn" (click)="locateUser(false)" [attr.aria-label]="'map.locateMe' | translate">
+      <mat-icon>{{ locating() ? 'sync' : 'my_location' }}</mat-icon>
+    </button>
+
+    <div class="legend">
+      <span class="legend-item"><span class="legend-dot legend-dot--water"></span>{{ 'map.legendWater' | translate }}</span>
+      <span class="legend-item"><span class="legend-dot legend-dot--shelter"></span>{{ 'map.legendShelter' | translate }}</span>
+      <span class="legend-item"><span class="legend-dot legend-dot--camping"></span>{{ 'map.legendCamping' | translate }}</span>
+    </div>
+  </div>
+
+  @if (locateFailed()) {
+    <div class="map-toast">{{ 'map.locateError' | translate }}</div>
+  }
+</div>
